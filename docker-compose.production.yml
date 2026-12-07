@@ -1,9 +1,9 @@
 services:
   app:
     environment:
-      VIRTUAL_HOST: "${VIRTUAL_HOST:-hearth.sureka.family}"
+      VIRTUAL_HOST: "${VIRTUAL_HOST:?Set VIRTUAL_HOST in .env}"
       VIRTUAL_PORT: "3000"
-      LETSENCRYPT_HOST: "${LETSENCRYPT_HOST:-hearth.sureka.family}"
+      LETSENCRYPT_HOST: "${LETSENCRYPT_HOST:?Set LETSENCRYPT_HOST in .env}"
       LETSENCRYPT_EMAIL: "${LETSENCRYPT_EMAIL:?Set LETSENCRYPT_EMAIL in .env}"
     networks:
       - default

@@ -28,7 +28,7 @@ are never shown in chart context. Labs is a disconnected alphabetical accordion.
 ## Non-goals
 
 - No changes to ingestion, extraction, review, meds, genetics, ask, export pages
-  (they gain links only). No new data collection. No Nandita data backfill.
+  (they gain links only). No new data collection. No second-profile data backfill.
 - No AI-generated insights on these pages (existing insights stay where they are).
 
 ## Information architecture
@@ -146,7 +146,7 @@ chart, prioritizing medication events, then reports.
 - Glass cards over media, as in `ui-ideas/`: backdrop-blur panels, generous
   radius, existing teal/navy tokens (`--primary`, `--warning`, `--success`),
   Badge chip + `text-3xl` h1 header pattern, Pip `EmptyState` for empty systems
-  and profiles (Nandita has no data yet — must look inviting, not broken).
+  and profiles (a second profile has no data yet — must look inviting, not broken).
 - Existing assets reused: `public/images/{heart-circulatory,kidney-urinary,
   sleep-recovery}.{png,mp4}`, `liver-metabolism.png`, `body-composition.png`.
   Videos: `autoPlay muted loop playsInline poster` with reduced-motion fallback

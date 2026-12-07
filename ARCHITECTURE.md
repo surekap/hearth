@@ -22,7 +22,7 @@ the pieces fit together. For the product spec and full data-model rationale, see
 | Storage | AES-256-GCM encrypted files on a durable host filesystem (`./storage` dev, bind mount in prod) |
 | Extraction | OpenAI Responses API (strict JSON schema) with a deterministic mock provider fallback |
 | Testing | Vitest, unit-level only (see [CODING_STANDARDS.md](./CODING_STANDARDS.md)) |
-| Deployment | Docker Compose on a single Hetzner host, `nginx-proxy` + ACME for TLS |
+| Deployment | Docker Compose on a single VPS, `nginx-proxy` + ACME for TLS |
 
 ## Request flow: upload → confirmed record
 

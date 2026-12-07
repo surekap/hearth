@@ -96,7 +96,7 @@ describe("scope and token savings", () => {
     expect(packed.packet.coverage.omitted).toBeGreaterThan(0);
   });
   it("does not corrupt opaque source IDs while redacting patient text", () => {
-    const result = redactDeep({ documentId: "12345678-1234-4123-8123-123456789012", summary: "Prateek's scan" }, ["Prateek"]);
+    const result = redactDeep({ documentId: "12345678-1234-4123-8123-123456789012", summary: "Alex's scan" }, ["Alex"]);
     expect(result.documentId).toBe("12345678-1234-4123-8123-123456789012");
     expect(result.summary).toContain("[NAME]");
   });

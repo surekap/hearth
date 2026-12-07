@@ -34,7 +34,7 @@ type InsertRow = Record<string, unknown>;
 
 const EXPORT_DIR =
   process.argv.find((arg) => arg.startsWith("--path="))?.slice("--path=".length) ??
-  "/Users/prateeksureka/Downloads/apple_health_export";
+  "./apple_health_export";
 const PROFILE_ID = process.argv.find((arg) => arg.startsWith("--profileId="))?.slice(12);
 const EMAIL =
   process.argv.find((arg) => arg.startsWith("--email="))?.slice("--email=".length) ??

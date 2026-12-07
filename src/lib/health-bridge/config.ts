@@ -33,7 +33,7 @@ export function externalConnectionDetails(input: {
   databaseRole: string;
   password: string;
 }): HealthBridgeConnectionDetails {
-  const host = process.env.HEALTH_BRIDGE_DATABASE_HOST ?? "hetzner-docker.tail95d995.ts.net";
+  const host = process.env.HEALTH_BRIDGE_DATABASE_HOST ?? "localhost";
   const parsedPort = Number(process.env.HEALTH_BRIDGE_DATABASE_PORT ?? "5432");
   const port = Number.isInteger(parsedPort) && parsedPort > 0 ? parsedPort : 5432;
   const database = process.env.HEALTH_BRIDGE_DATABASE_NAME ?? "hearth";

@@ -12,7 +12,7 @@ describe("Health Bridge sample aggregation", () => {
         sum_value: "12345",
         avg_value: "262.66",
         latest_synced_at: "2026-08-20T19:32:57.821Z",
-        source_names: ["Prateek’s Apple Watch"],
+        source_names: ["Alex’s Apple Watch"],
       })
     ).toEqual(
       expect.objectContaining({

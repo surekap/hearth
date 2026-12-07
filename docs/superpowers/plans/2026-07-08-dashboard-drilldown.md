@@ -16,7 +16,7 @@
 - **Locale:** dates via `toLocaleDateString("en-IN", ...)`, numbers via `toLocaleString("en-IN")` (existing pattern).
 - **UI patterns:** Badge chip + `text-3xl font-semibold` h1 header, `Card` from `src/components/ui/card.tsx`, `EmptyState` from `src/components/ui/mascot.tsx`, teal/navy tokens (`var(--primary)`, `var(--warning)`, `var(--success)`, `text-destructive`).
 - **No new runtime deps.** Only `vitest` as dev-dep.
-- **DB verification:** use `/Applications/Postgres.app/Contents/Versions/17/bin/psql "$DATABASE_URL"` (psql is not on PATH). Local dev DB: `postgresql://postgres:catacomb@localhost:5432/hearth`.
+- **DB verification:** use `/Applications/Postgres.app/Contents/Versions/17/bin/psql "$DATABASE_URL"` (psql is not on PATH).
 - Commit after every task with the trailer `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
 
 ---
@@ -1701,7 +1701,7 @@ export function MetricView({ profileId, detail }: { profileId: string; detail: M
 - [ ] **Step 3: Build and verify in preview**
 
 Run: `npx tsc --noEmit && npm run lint`
-Then start the dev server (preview tools), log in (`surekap@gmail.com` / `hearth-dev` against local DB), and check:
+Then start the dev server (preview tools), log in (the seeded account against local DB), and check:
 - `/metrics/<ALT-type-uuid>` — sparse chart with dots, red reference line, history table with document links. Get the uuid: `psql -c "select id from observation_types where canonical_name='ALT'"`.
 - `/metrics/<HRV-type-uuid>?range=1y` — band chart, caption says "Weekly averages from … readings".
 - A single-point metric (e.g. an allergy panel row) shows the value card, no line.
@@ -2985,7 +2985,7 @@ export default async function DashboardPage() {
 Run: `npx tsc --noEmit && npm run lint && npx vitest run`
 In preview:
 - `/dashboard` — attention strip shows recent abnormals (ALT, CRP, LDL…) but NOT the 2018 Clotting Time (it counts toward the "older abnormal values" note); system gallery cards play videos and link to system pages; "All measurements" card links to `/metrics`; care reports and recent events render.
-- Switch to Nandita's profile — Pip empty state, no errors.
+- Switch to the second profile — Pip empty state, no errors.
 - Mobile viewport (375px) — gallery stacks, no horizontal scroll.
 Expected: verified with screenshots.
 
@@ -3187,7 +3187,7 @@ Expected: all green.
 4. ⌘K → "ldl" → Enter → LDL metric page.
 5. Mobile viewport (375px): overview, system page, metric page — no horizontal scroll, charts legible.
 6. Dark mode (`preview_resize` colorScheme dark): media overlays and glass cards stay readable.
-7. Switch to Nandita → overview shows Pip empty state.
+7. Switch to the second profile → overview shows Pip empty state.
 
 Expected: every step verified; screenshot the overview, one system page, one metric page.
 

@@ -564,7 +564,7 @@ Later:
 User selects:
 
 ```text
-Profile: Prateek / Nandita / Child / Parent
+Profile: Self / Partner / Child / Parent
 Document type: Auto-detect or manual
 Source: Apollo / WhatsApp / Camera / Files / Other
 Date: Auto-detected or manual
@@ -835,7 +835,7 @@ Doctor discussion points
 Example:
 
 ```text
-Based on confirmed data from Prateek’s profile between Jan 2024 and Jul 2026, ALT rose alongside weight gain and triglycerides. This is correlation, not proof. Discuss liver enzymes, NAFLD monitoring, FibroScan timing, and medication effects with your physician.
+Based on confirmed data from the selected profile between Jan 2024 and Jul 2026, ALT rose alongside weight gain and triglycerides. This is correlation, not proof. Discuss liver enzymes, NAFLD monitoring, FibroScan timing, and medication effects with your physician.
 ```
 
 ## 11. AI context boundary
@@ -1162,7 +1162,7 @@ GET  /api/export/profile/:id/pdf
 Top-level always-visible switch:
 
 ```text
-Prateek | Nandita | Saira | Siya | Parent
+Self | Partner | Child 1 | Child 2 | Parent
 ```
 
 ### 2. Timeline

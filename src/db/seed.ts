@@ -41,9 +41,9 @@ async function main() {
   console.log(`Seeded ${OBSERVATION_TYPE_SEEDS.length} observation types`);
 
   // Initial user
-  const email = process.env.SEED_USER_EMAIL ?? "surekap@gmail.com";
+  const email = process.env.SEED_USER_EMAIL ?? "admin@hearth.local";
   const password = process.env.SEED_USER_PASSWORD ?? "hearth-dev";
-  const name = process.env.SEED_USER_NAME ?? "Prateek";
+  const name = process.env.SEED_USER_NAME ?? "Admin";
 
   const existing = await db.query.users.findFirst({ where: eq(schema.users.email, email) });
   if (!existing) {

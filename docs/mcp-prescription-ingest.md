@@ -42,7 +42,7 @@ Claude Desktop-style config:
     "hearth": {
       "command": "pnpm",
       "args": ["--silent", "run", "mcp:hearth"],
-      "cwd": "/Users/prateeksureka/Sites/hearth",
+      "cwd": "/path/to/hearth",
       "env": {
         "HEARTH_API_TOKEN": "hearth_...",
         "HEARTH_INGEST_ROOTS": "/path/to/prescriptions",

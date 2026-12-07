@@ -1,6 +1,6 @@
 # Production chat validation — 9 September 2026
 
-Application release: `001d612` on `hetzner-docker`, `/opt/hearth`. Both production hostnames use the existing server Compose override and storage mount. The previous application image was retained as `hearth-app:before-chat-2ef8b9e`. No clinical records were re-extracted or rewritten by this deployment.
+Application release: `001d612` on the production host, `/opt/hearth`. Both production hostnames use the existing server Compose override and storage mount. The previous application image was retained as `hearth-app:before-chat-2ef8b9e`. No clinical records were re-extracted or rewritten by this deployment.
 
 ## Model policy verified
 

@@ -1,0 +1,33 @@
+# Optional HTTPS front door for a standalone VPS.
+#
+# Caddy terminates TLS with an automatic Let's Encrypt certificate and proxies
+# to the app container. Enable it by setting in .env:
+#
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.proxy.yml
+#   HEARTH_DOMAIN=hearth.example.com
+#   LETSENCRYPT_EMAIL=you@example.com
+#
+# deploy/install.sh writes those lines for you. Do not combine this file with
+# docker-compose.production.yml, which targets a host that already runs
+# nginx-proxy.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      HEARTH_DOMAIN: "${HEARTH_DOMAIN:?Set HEARTH_DOMAIN in .env}"
+      LETSENCRYPT_EMAIL: "${LETSENCRYPT_EMAIL:?Set LETSENCRYPT_EMAIL in .env}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - hearth-caddy-data:/data
+      - hearth-caddy-config:/config
+
+volumes:
+  hearth-caddy-data:
+  hearth-caddy-config:

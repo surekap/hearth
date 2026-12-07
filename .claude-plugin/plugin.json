@@ -1,0 +1,7 @@
+{
+  "name": "hearth",
+  "description": "Skills for querying a Hearth family health record and ingesting medical documents into it through the Hearth MCP tools.",
+  "version": "0.1.0",
+  "homepage": "https://github.com/surekap/hearth",
+  "keywords": ["health", "medical-records", "mcp", "skills"]
+}

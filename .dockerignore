@@ -11,3 +11,7 @@ DOCUMENT_ENCRYPTION_KEY
 ui-ideas
 images
 docs
+skills
+deploy
+.claude-plugin
+AGENT_SETUP.md

@@ -1,0 +1,17 @@
+{
+  "name": "hearth",
+  "owner": { "name": "surekap" },
+  "metadata": {
+    "description": "Hearth: self-hosted family health record. Skills for health questions and document ingest.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "hearth",
+      "source": "./",
+      "description": "Skills for querying a Hearth health record and ingesting medical documents through the Hearth MCP tools.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

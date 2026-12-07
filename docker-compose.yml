@@ -18,7 +18,7 @@ services:
       AUTH_URL: "${AUTH_URL:-http://localhost:3000}"
       NEXTAUTH_URL: "${NEXTAUTH_URL:-http://localhost:3000}"
       DATABASE_URL: "postgresql://${POSTGRES_USER:-hearth}:${POSTGRES_PASSWORD:-hearth}@postgres:5432/${POSTGRES_DB:-hearth}"
-      HEALTH_BRIDGE_DATABASE_HOST: "${HEALTH_BRIDGE_DATABASE_HOST:-hetzner-docker.tail95d995.ts.net}"
+      HEALTH_BRIDGE_DATABASE_HOST: "${HEALTH_BRIDGE_DATABASE_HOST:-localhost}"
       HEALTH_BRIDGE_DATABASE_PORT: "${POSTGRES_PORT:-5432}"
       HEALTH_BRIDGE_DATABASE_NAME: "${POSTGRES_DB:-hearth}"
       HEALTH_BRIDGE_DATABASE_SSLMODE: "${HEALTH_BRIDGE_DATABASE_SSLMODE:-verify-full}"
@@ -36,11 +36,14 @@ services:
       REASONING_MODEL: "${REASONING_MODEL:-}"
       UTILITY_MODEL: "${UTILITY_MODEL:-gpt-5.6-luna}"
       DOCUMENT_STORAGE_DIR: "/app/storage"
+      HEARTH_INGEST_ROOTS: "/app/ingest"
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-3000}:3000"
     restart: unless-stopped
     volumes:
-      - "${HEARTH_STORAGE_DIR:-/mnt/storagebox/hearth/storage}:/app/storage"
+      - "${HEARTH_STORAGE_DIR:-./storage}:/app/storage"
+      # Drop PDFs/scans here for the MCP ingest tools (read-only inside the container).
+      - "${HEARTH_INGEST_DIR:-./ingest}:/app/ingest:ro"
     healthcheck:
       test:
         [

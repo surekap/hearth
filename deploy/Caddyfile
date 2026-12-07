@@ -1,0 +1,14 @@
+# Used by docker-compose.proxy.yml. Values come from .env via the container
+# environment; edit .env, not this file.
+{
+	email {$LETSENCRYPT_EMAIL}
+}
+
+{$HEARTH_DOMAIN} {
+	encode zstd gzip
+	# Uploads are capped at 20 MB by the app; leave headroom for multipart overhead.
+	request_body {
+		max_size 32MB
+	}
+	reverse_proxy app:3000
+}

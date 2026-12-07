@@ -49,3 +49,9 @@ next-env.d.ts
 .playwright-cli/**
 graphify-out/**
 output/**
+
+# server-local files
+/backups/
+docker-compose.override.yml
+/ingest/
+!.env.example
